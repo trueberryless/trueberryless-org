@@ -19,7 +19,9 @@ test.describe("landing page", () => {
       "Tracking Progress",
       "Ready to Board?",
     ]) {
-      await expect(page.getByRole("heading", { level: 2, name })).toBeAttached();
+      await expect(
+        page.getByRole("heading", { level: 2, name })
+      ).toBeAttached();
     }
   });
 
@@ -32,12 +34,17 @@ test.describe("landing page", () => {
       "content",
       "https://trueberryless-org.netlify.app/og-image.png"
     );
-    await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/favicon.svg");
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+      "href",
+      "/favicon.svg"
+    );
   });
 
   test("does not scroll horizontally", async ({ page }) => {
     const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth
     );
 
     expect(overflow).toBeLessThanOrEqual(0);
@@ -50,7 +57,8 @@ test.describe("landing page", () => {
 
     expect(
       violations.map(
-        ({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target.join(" ")).join(", ")}`
+        ({ id, nodes }) =>
+          `${id}: ${nodes.map(({ target }) => target.join(" ")).join(", ")}`
       )
     ).toEqual([]);
   });

@@ -17,7 +17,11 @@ const {
 const Tag = element as any;
 
 const tagProps: Record<string, any> =
-  Tag === "a" && link ? { href: link } : Tag === "button" ? { type: "button" } : {};
+  Tag === "a" && link
+    ? { href: link }
+    : Tag === "button"
+      ? { type: "button" }
+      : {};
 
 if (hideText) {
   tagProps["aria-label"] = htmlAttributes["aria-label"] || text;
@@ -31,10 +35,7 @@ const hasIcon = iconName?.trim().length > 0;
 if (!hasText && !hasSlotContent && !hasIcon) return;
 ---
 
-<span
-  class:list={["button", className]}
-  {...htmlAttributes}
->
+<span class:list={["button", className]} {...htmlAttributes}>
   <Tag
     class:list={[
       "button-inner",
@@ -45,10 +46,7 @@ if (!hasText && !hasSlotContent && !hasIcon) return;
     ]}
     {...tagProps}
   >
-    <Icon
-      name={iconName}
-      size="none"
-    />
+    <Icon name={iconName} size="none" />
     {!hideText && (
       <span class="label-text">
         <slot>{text}</slot>
