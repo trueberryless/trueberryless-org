@@ -36,27 +36,15 @@ const {
 >
   <div class="train-projects-inner">
     <div class="train-projects-content">
-      <SimpleText
-        class="train-projects-eyebrow"
-        text={eyebrow}
-      />
-      <Heading
-        level="h2"
-        size="xl"
-      >
+      <SimpleText class="train-projects-eyebrow" text={eyebrow} />
+      <Heading level="h2" size="xl">
         {heading}
       </Heading>
-      <Text
-        class="train-projects-subtext"
-        text={subtext}
-      />
+      <Text class="train-projects-subtext" text={subtext} />
 
       <div class="train-projects-list">
         {projects.map((project: ProjectItem) => (
-          <a
-            href={project.link || "#"}
-            class="train-project-item"
-          >
+          <a href={project.link || "#"} class="train-project-item">
             <div class="train-project-info">
               <div class="train-project-name-row">
                 <svg

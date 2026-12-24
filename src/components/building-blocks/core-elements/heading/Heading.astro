@@ -25,11 +25,10 @@ const hasSlotContent = Astro.slots.has("default");
 if (!hasText && !hasSlotContent) return;
 ---
 
-<Tag
-  class:list={["heading", className]}
-  {...htmlAttributes}
->
-  <span class:list={["heading-inner", size && `size-${size}`, `align-${alignX}`]}>
+<Tag class:list={["heading", className]} {...htmlAttributes}>
+  <span
+    class:list={["heading-inner", size && `size-${size}`, `align-${alignX}`]}
+  >
     {iconPosition == "before" && (
       <Icon
         name={iconName}

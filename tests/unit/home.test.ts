@@ -1,11 +1,22 @@
 import { describe, expect, test } from "vitest";
 
 import footer from "../../src/data/footer.json";
-import { about, community, cta, features, hero, projects } from "../../src/data/home";
+import {
+  about,
+  community,
+  cta,
+  features,
+  hero,
+  projects,
+} from "../../src/data/home";
 import mainNav from "../../src/data/mainNav.json";
 import seo from "../../src/data/seo.json";
 
-const buttons = [...hero.buttonSections, ...cta.buttonSections, ...mainNav.buttonSections];
+const buttons = [
+  ...hero.buttonSections,
+  ...cta.buttonSections,
+  ...mainNav.buttonSections,
+];
 const links = [
   ...buttons.map(({ link }) => link),
   ...features.features.map(({ link }) => link),
@@ -23,14 +34,19 @@ describe("landing page content", () => {
 
   test("links to secure external pages or to anchors on the page", () => {
     for (const link of links) {
-      expect(link.startsWith("#") || new URL(link).protocol === "https:", link).toBe(true);
+      expect(
+        link.startsWith("#") || new URL(link).protocol === "https:",
+        link
+      ).toBe(true);
     }
   });
 
   test("links the navigation to sections that exist", () => {
     const ids = ["about", "features", "projects", "community"];
 
-    expect(mainNav.navData.map(({ path }) => path.replace("/#", ""))).toEqual(ids);
+    expect(mainNav.navData.map(({ path }) => path.replace("/#", ""))).toEqual(
+      ids
+    );
     expect(footer.links.map(({ path }) => path.replace("/#", ""))).toEqual(ids);
   });
 

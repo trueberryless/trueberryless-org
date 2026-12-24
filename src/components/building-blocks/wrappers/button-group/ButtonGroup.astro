@@ -1,6 +1,6 @@
 ---
-import Button from "@core-elements/button/Button.astro";
 import { slugifyLabel } from "@components/utils/slugify";
+import Button from "@core-elements/button/Button.astro";
 
 const {
   direction = "row",
@@ -26,11 +26,14 @@ const alignClass = alignMap[alignX as keyof typeof alignMap] ?? "align-start";
 if (buttonSections.length === 0 && !Astro.slots.has("default")) return;
 ---
 
-<div
-  class:list={["button-group", className]}
-  {...htmlAttributes}
->
-  <div class:list={["button-group__items", direction === "column" ? "column" : "row", alignClass]}>
+<div class:list={["button-group", className]} {...htmlAttributes}>
+  <div
+    class:list={[
+      "button-group__items",
+      direction === "column" ? "column" : "row",
+      alignClass,
+    ]}
+  >
     <slot>
       {buttonSections.map((button) => (
         <Button {...button} />

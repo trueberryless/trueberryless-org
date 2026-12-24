@@ -38,7 +38,8 @@ const {
   ...htmlAttributes
 } = Astro.props;
 
-const hasValidSrc = source && typeof source === "string" && source.trim() !== "";
+const hasValidSrc =
+  source && typeof source === "string" && source.trim() !== "";
 
 if (!hasValidSrc) {
   return;
@@ -123,10 +124,7 @@ if (
 }
 ---
 
-<div
-  class:list={["image", className]}
-  {...htmlAttributes}
->
+<div class:list={["image", className]} {...htmlAttributes}>
   <div
     class:list={[
       "image-inner",

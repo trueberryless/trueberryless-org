@@ -26,16 +26,16 @@ function createNavItemData(item, level, parentGroupId) {
     contentId: `dropdown-content-${crypto.randomUUID()}`,
     isCurrent: isCurrentPage(item),
     hasCurrent: hasCurrentChild(item),
-    groupName: level === "top" ? `bar-nav-top-${navInstanceId}` : `bar-nav-${parentGroupId}`,
+    groupName:
+      level === "top"
+        ? `bar-nav-top-${navInstanceId}`
+        : `bar-nav-${parentGroupId}`,
     parentGroupId: parentGroupId || crypto.randomUUID(),
   };
 }
 ---
 
-<nav
-  class:list={["bar", className]}
-  {...htmlAttributes}
->
+<nav class:list={["bar", className]} {...htmlAttributes}>
   <ul class="bar-list">
     {navData.map((item) => {
       const itemData = createNavItemData(item, "top");
@@ -74,11 +74,7 @@ function createNavItemData(item, level, parentGroupId) {
           >
             {itemData.name}
             <span class="nav-item-icon">
-              <Icon
-                name="chevron-right"
-                size="none"
-                aria-hidden="true"
-              />
+              <Icon name="chevron-right" size="none" aria-hidden="true" />
             </span>
           </label>
           <div
@@ -90,7 +86,11 @@ function createNavItemData(item, level, parentGroupId) {
           >
             <ul class="nav-list">
               {itemData.children!.map((child) => {
-                const childData = createNavItemData(child, "child", itemData.parentGroupId);
+                const childData = createNavItemData(
+                  child,
+                  "child",
+                  itemData.parentGroupId
+                );
 
                 if (!childData.hasChildren) {
                   return (
@@ -152,7 +152,9 @@ function createNavItemData(item, level, parentGroupId) {
                             <li class="nav-item">
                               <a
                                 href={grandChildData.path}
-                                aria-current={grandChildData.isCurrent ? "page" : undefined}
+                                aria-current={
+                                  grandChildData.isCurrent ? "page" : undefined
+                                }
                               >
                                 {grandChildData.name}
                               </a>
@@ -213,20 +215,24 @@ function createNavItemData(item, level, parentGroupId) {
 
     if (target.checked && barNav) {
       // Close other open checkbox dropdowns
-      barNav.querySelectorAll(".nav-item-toggle[type='checkbox']").forEach((toggle) => {
-        const checkbox = toggle as HTMLInputElement;
-        if (checkbox !== target && checkbox.checked) {
-          checkbox.checked = false;
-          updateAriaStates(checkbox, false);
-        }
-      });
+      barNav
+        .querySelectorAll(".nav-item-toggle[type='checkbox']")
+        .forEach((toggle) => {
+          const checkbox = toggle as HTMLInputElement;
+          if (checkbox !== target && checkbox.checked) {
+            checkbox.checked = false;
+            updateAriaStates(checkbox, false);
+          }
+        });
     }
   }
 
   // Handle trigger click events
   function handleTriggerClick(e) {
     const label = e.currentTarget as HTMLElement;
-    const toggle = document.getElementById(label.getAttribute("for") || "") as HTMLInputElement;
+    const toggle = document.getElementById(
+      label.getAttribute("for") || ""
+    ) as HTMLInputElement;
 
     if (toggle?.checked) {
       e.preventDefault();
@@ -261,25 +267,29 @@ function createNavItemData(item, level, parentGroupId) {
 
         // Only close dropdowns if clicking completely outside the bar
         if (!clickedBar) {
-          document.querySelectorAll(".bar .nav-item-toggle").forEach((toggle) => {
-            const checkbox = toggle as HTMLInputElement;
-            if (checkbox.checked) {
-              checkbox.checked = false;
-              updateAriaStates(checkbox, false);
-            }
-          });
+          document
+            .querySelectorAll(".bar .nav-item-toggle")
+            .forEach((toggle) => {
+              const checkbox = toggle as HTMLInputElement;
+              if (checkbox.checked) {
+                checkbox.checked = false;
+                updateAriaStates(checkbox, false);
+              }
+            });
         }
       });
 
       // Handle escape key to close all dropdowns
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          document.querySelectorAll(".bar .nav-item-toggle").forEach((toggle) => {
-            if (toggle.checked) {
-              toggle.checked = false;
-              updateAriaStates(toggle, false);
-            }
-          });
+          document
+            .querySelectorAll(".bar .nav-item-toggle")
+            .forEach((toggle) => {
+              if (toggle.checked) {
+                toggle.checked = false;
+                updateAriaStates(toggle, false);
+              }
+            });
         }
       });
 
@@ -304,15 +314,17 @@ function createNavItemData(item, level, parentGroupId) {
       });
 
       // Prevent clicks inside dropdown content from bubbling to document handler
-      barNav.querySelectorAll(".nav-item-content, .nav-item-nested").forEach((content) => {
-        content.addEventListener("click", (e) => {
-          // Don't stop if clicking directly on a trigger (let it handle itself)
-          const target = e.target as HTMLElement;
-          if (!target.closest(".nav-item-trigger")) {
-            e.stopPropagation();
-          }
+      barNav
+        .querySelectorAll(".nav-item-content, .nav-item-nested")
+        .forEach((content) => {
+          content.addEventListener("click", (e) => {
+            // Don't stop if clicking directly on a trigger (let it handle itself)
+            const target = e.target as HTMLElement;
+            if (!target.closest(".nav-item-trigger")) {
+              e.stopPropagation();
+            }
+          });
         });
-      });
     });
   }
 

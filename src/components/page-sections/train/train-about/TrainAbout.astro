@@ -28,10 +28,7 @@ const {
   {...htmlAttributes}
 >
   <!-- Mobile floating engine + purple wagon paired -->
-  <div
-    class="train-mobile-float train-mobile-float-pair"
-    aria-hidden="true"
-  >
+  <div class="train-mobile-float train-mobile-float-pair" aria-hidden="true">
     <svg
       width="80"
       height="44"
@@ -92,48 +89,13 @@ const {
         fill="var(--train-blue-light)"
         opacity="0.7"
       ></circle>
-      <circle
-        cx="6"
-        cy="20"
-        r="3"
-        fill="var(--train-yellow)"
-      ></circle>
-      <circle
-        cx="18"
-        cy="6"
-        r="6"
-        fill="var(--train-dark)"
-      ></circle>
-      <circle
-        cx="18"
-        cy="6"
-        r="3"
-        fill="var(--train-gray)"
-      ></circle>
-      <circle
-        cx="38"
-        cy="6"
-        r="6"
-        fill="var(--train-dark)"
-      ></circle>
-      <circle
-        cx="38"
-        cy="6"
-        r="3"
-        fill="var(--train-gray)"
-      ></circle>
-      <circle
-        cx="62"
-        cy="6"
-        r="6"
-        fill="var(--train-dark)"
-      ></circle>
-      <circle
-        cx="62"
-        cy="6"
-        r="3"
-        fill="var(--train-gray)"
-      ></circle>
+      <circle cx="6" cy="20" r="3" fill="var(--train-yellow)"></circle>
+      <circle cx="18" cy="6" r="6" fill="var(--train-dark)"></circle>
+      <circle cx="18" cy="6" r="3" fill="var(--train-gray)"></circle>
+      <circle cx="38" cy="6" r="6" fill="var(--train-dark)"></circle>
+      <circle cx="38" cy="6" r="3" fill="var(--train-gray)"></circle>
+      <circle cx="62" cy="6" r="6" fill="var(--train-dark)"></circle>
+      <circle cx="62" cy="6" r="3" fill="var(--train-gray)"></circle>
       <rect
         x="0"
         y="14"
@@ -166,67 +128,15 @@ const {
         rx="1"
         fill="var(--train-gray)"
       ></rect>
-      <rect
-        x="6"
-        y="12"
-        width="52"
-        height="26"
-        rx="4"
-        fill="#ab47bc"
-      ></rect>
-      <rect
-        x="10"
-        y="26"
-        width="44"
-        height="8"
-        rx="2"
-        fill="#ce93d8"
-      ></rect>
-      <circle
-        cx="18"
-        cy="20"
-        r="3"
-        fill="#ce93d8"
-        opacity="0.6"
-      ></circle>
-      <circle
-        cx="32"
-        cy="20"
-        r="3"
-        fill="#ce93d8"
-        opacity="0.6"
-      ></circle>
-      <circle
-        cx="46"
-        cy="20"
-        r="3"
-        fill="#ce93d8"
-        opacity="0.6"
-      ></circle>
-      <circle
-        cx="18"
-        cy="6"
-        r="6"
-        fill="var(--train-dark)"
-      ></circle>
-      <circle
-        cx="18"
-        cy="6"
-        r="3"
-        fill="var(--train-gray)"
-      ></circle>
-      <circle
-        cx="46"
-        cy="6"
-        r="6"
-        fill="var(--train-dark)"
-      ></circle>
-      <circle
-        cx="46"
-        cy="6"
-        r="3"
-        fill="var(--train-gray)"
-      ></circle>
+      <rect x="6" y="12" width="52" height="26" rx="4" fill="#ab47bc"></rect>
+      <rect x="10" y="26" width="44" height="8" rx="2" fill="#ce93d8"></rect>
+      <circle cx="18" cy="20" r="3" fill="#ce93d8" opacity="0.6"></circle>
+      <circle cx="32" cy="20" r="3" fill="#ce93d8" opacity="0.6"></circle>
+      <circle cx="46" cy="20" r="3" fill="#ce93d8" opacity="0.6"></circle>
+      <circle cx="18" cy="6" r="6" fill="var(--train-dark)"></circle>
+      <circle cx="18" cy="6" r="3" fill="var(--train-gray)"></circle>
+      <circle cx="46" cy="6" r="6" fill="var(--train-dark)"></circle>
+      <circle cx="46" cy="6" r="3" fill="var(--train-gray)"></circle>
       <rect
         x="58"
         y="18"
@@ -241,24 +151,12 @@ const {
   <div class="train-about-inner">
     <div class="train-about-track-space"></div>
     <div class="train-about-content">
-      <SimpleText
-        class="train-about-eyebrow"
-        text={eyebrow}
-      />
-      <Heading
-        level="h2"
-        size="xl"
-      >
+      <SimpleText class="train-about-eyebrow" text={eyebrow} />
+      <Heading level="h2" size="xl">
         {heading}
       </Heading>
-      <Text
-        class="train-about-subtext"
-        text={subtext}
-      />
-      <Text
-        class="train-about-description"
-        text={description}
-      />
+      <Text class="train-about-subtext" text={subtext} />
+      <Text class="train-about-description" text={description} />
     </div>
   </div>
 </CustomSection>

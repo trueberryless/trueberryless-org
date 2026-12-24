@@ -37,18 +37,16 @@ function createNavItemData(item, level, parentGroupId) {
     contentId: `dropdown-content-${crypto.randomUUID()}`,
     isCurrent: isCurrentPage(item),
     hasCurrent: hasCurrentChild(item),
-    groupName: level === "top" ? `mobile-nav-top-${navInstanceId}` : `mobile-nav-${parentGroupId}`,
+    groupName:
+      level === "top"
+        ? `mobile-nav-top-${navInstanceId}`
+        : `mobile-nav-${parentGroupId}`,
     parentGroupId: parentGroupId || crypto.randomUUID(),
   };
 }
 ---
 
-<input
-  type="checkbox"
-  id={toggleId}
-  class="nav-toggle"
-  autocomplete="off"
-/>
+<input type="checkbox" id={toggleId} class="nav-toggle" autocomplete="off" />
 <label
   for={toggleId}
   class="nav-hamburger mobile-button"
@@ -141,11 +139,7 @@ function createNavItemData(item, level, parentGroupId) {
             >
               {itemData.name}
               <span class="nav-item-icon">
-                <Icon
-                  name="chevron-right"
-                  size="none"
-                  aria-hidden="true"
-                />
+                <Icon name="chevron-right" size="none" aria-hidden="true" />
               </span>
             </label>
             <div
@@ -157,14 +151,20 @@ function createNavItemData(item, level, parentGroupId) {
             >
               <ul class="nav-list">
                 {itemData.children!.map((child) => {
-                  const childData = createNavItemData(child, "child", itemData.parentGroupId);
+                  const childData = createNavItemData(
+                    child,
+                    "child",
+                    itemData.parentGroupId
+                  );
 
                   if (!childData.hasChildren) {
                     return (
                       <li class="nav-item">
                         <a
                           href={childData.path}
-                          aria-current={childData.isCurrent ? "page" : undefined}
+                          aria-current={
+                            childData.isCurrent ? "page" : undefined
+                          }
                         >
                           {childData.name}
                         </a>
@@ -220,7 +220,11 @@ function createNavItemData(item, level, parentGroupId) {
                               <li class="nav-item">
                                 <a
                                   href={grandChildData.path}
-                                  aria-current={grandChildData.isCurrent ? "page" : undefined}
+                                  aria-current={
+                                    grandChildData.isCurrent
+                                      ? "page"
+                                      : undefined
+                                  }
                                 >
                                   {grandChildData.name}
                                 </a>
@@ -275,7 +279,9 @@ function createNavItemData(item, level, parentGroupId) {
       // Find the toggle for this specific nav instance
       const toggleId = nav.getAttribute("data-toggle-id");
       const toggle = document.getElementById(toggleId);
-      const hamburger = document.querySelector(`label[for="${toggleId}"].nav-hamburger`);
+      const hamburger = document.querySelector(
+        `label[for="${toggleId}"].nav-hamburger`
+      );
 
       // Handle navigation toggle state and accessibility
       function handleNavToggle(isOpen) {

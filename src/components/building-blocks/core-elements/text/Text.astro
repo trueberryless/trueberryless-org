@@ -3,7 +3,12 @@ import markdownit from "markdown-it";
 
 const md = markdownit({ html: true });
 
-const { text = "", alignX = "start", class: className, ...htmlAttributes } = Astro.props;
+const {
+  text = "",
+  alignX = "start",
+  class: className,
+  ...htmlAttributes
+} = Astro.props;
 
 const markdownContent = text ? md.render(text) : "";
 
@@ -13,10 +18,7 @@ const hasSlotContent = Astro.slots.has("default");
 if (!hasText && !hasSlotContent) return;
 ---
 
-<div
-  class:list={["text", className]}
-  {...htmlAttributes}
->
+<div class:list={["text", className]} {...htmlAttributes}>
   <div class:list={["text-inner", `align-${alignX}`]}>
     <slot>{text && <Fragment set:html={markdownContent} />}</slot>
   </div>
