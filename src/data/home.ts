@@ -80,11 +80,13 @@ export const features = {
 export const projects = {
   eyebrow: "Rolling Stock",
   heading: "Featured Projects",
-  subtext: "The most powerful modules currently driving the Starlight ecosystem.",
+  subtext:
+    "The most powerful modules currently driving the Starlight ecosystem.",
   projects: [
     {
       name: "Starlight Sidebar Topics Dropdown",
-      description: "A dropdown topic list for the Starlight Sidebar Topics plugin.",
+      description:
+        "A dropdown topic list for the Starlight Sidebar Topics plugin.",
       link: "https://github.com/trueberryless/starlight-sidebar-topics-dropdown",
       stars: "44",
     },
@@ -110,7 +112,8 @@ export const projects = {
 export const community = {
   eyebrow: "Ecosystem Impact",
   heading: "Tracking Progress",
-  subtext: "Measuring the reach and reliability of our code across the global developer community.",
+  subtext:
+    "Measuring the reach and reliability of our code across the global developer community.",
   stats: [
     {
       value: "2.5k+",
