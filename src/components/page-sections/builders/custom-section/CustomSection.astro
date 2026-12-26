@@ -28,13 +28,12 @@ if (!htmlAttributes.id && label) {
 }
 ---
 
-<section
-  class:list={["custom-section", className]}
-  {...htmlAttributes}
->
+<section class:list={["custom-section", className]} {...htmlAttributes}>
   <div
     class:list={["outer-content", rounded && "rounded"]}
-    data-theme={colorScheme && colorScheme !== "inherit" ? colorScheme : undefined}
+    data-theme={
+      colorScheme && colorScheme !== "inherit" ? colorScheme : undefined
+    }
   >
     <Image
       class:list={["background-image"]}
@@ -46,7 +45,9 @@ if (!htmlAttributes.id && label) {
       background={true}
     />
     {backgroundColor && (
-      <div class:list={["background", backgroundColor && `bg-${backgroundColor}`]} />
+      <div
+        class:list={["background", backgroundColor && `bg-${backgroundColor}`]}
+      />
     )}
 
     <div

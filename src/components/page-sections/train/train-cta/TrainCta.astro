@@ -25,23 +25,12 @@ const {
   backgroundColor={backgroundColor}
   {...htmlAttributes}
 >
-  <div
-    class="train-cta-inner"
-    id="cta"
-  >
+  <div class="train-cta-inner" id="cta">
     <div class="train-cta-card">
-      <Heading
-        level="h2"
-        size="xl"
-        alignX="center"
-      >
+      <Heading level="h2" size="xl" alignX="center">
         {heading}
       </Heading>
-      <Text
-        class="train-cta-subtext"
-        alignX="center"
-        text={subtext}
-      />
+      <Text class="train-cta-subtext" alignX="center" text={subtext} />
       <ButtonGroup
         class="train-cta-buttons"
         buttonSections={buttonSections}
@@ -73,8 +62,16 @@ const {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+        radial-gradient(
+          circle at 20% 50%,
+          rgba(255, 255, 255, 0.08) 0%,
+          transparent 50%
+        ),
+        radial-gradient(
+          circle at 80% 50%,
+          rgba(255, 255, 255, 0.05) 0%,
+          transparent 50%
+        );
       pointer-events: none;
     }
 

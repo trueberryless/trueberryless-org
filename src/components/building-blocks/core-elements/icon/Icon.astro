@@ -18,10 +18,7 @@ if (!isValidName) {
 }
 ---
 
-<div
-  class:list={["icon", className]}
-  {...htmlAttributes}
->
+<div class:list={["icon", className]} {...htmlAttributes}>
   <span
     class:list={[
       "icon-inner",
@@ -32,10 +29,7 @@ if (!isValidName) {
       name?.includes("social/") && "fill",
     ]}
   >
-    <AstroIcon
-      name={String(name).trim()}
-      is:inline
-    />
+    <AstroIcon name={String(name).trim()} is:inline />
   </span>
 </div>
 

@@ -10,7 +10,9 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
-  reporter: process.env["CI"] ? [["github"], ["html", { open: "never" }]] : "list",
+  reporter: process.env["CI"]
+    ? [["github"], ["html", { open: "never" }]]
+    : "list",
   retries: process.env["CI"] ? 2 : 0,
   testDir: "tests/e2e",
   use: { baseURL, screenshot: "only-on-failure", trace: "on-first-retry" },

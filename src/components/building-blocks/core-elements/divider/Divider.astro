@@ -1,12 +1,12 @@
 ---
-const { paddingVertical = "md", class: className, ...htmlAttributes } = Astro.props;
+const {
+  paddingVertical = "md",
+  class: className,
+  ...htmlAttributes
+} = Astro.props;
 ---
 
-<div
-  class:list={["divider", className]}
-  {...htmlAttributes}
-  aria-hidden="true"
->
+<div class:list={["divider", className]} {...htmlAttributes} aria-hidden="true">
   <div class:list={["divider-inner", `padding-y-${paddingVertical}`]}>
     <hr class="rule" />
   </div>

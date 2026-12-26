@@ -22,35 +22,20 @@ const pageImage = new URL(
 ---
 
 <!doctype html>
-<html
-  lang="en"
-  data-theme="light"
->
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="/favicon.svg"
-    />
-    <meta
-      name="generator"
-      content={Astro.generator}
-    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
     <style is:inline>
       @layer reset, base, components, page-sections, utils, overrides;
     </style>
 
-    {import.meta.env.DEV ? (
-      <script
-        type="module"
-        src="/@vite/client"
-      />
-    ) : null}
+    {import.meta.env.DEV ? <script type="module" src="/@vite/client" /> : null}
 
     <SEO
       title={formattedTitle}
@@ -88,14 +73,8 @@ const pageImage = new URL(
   </head>
   <body class="loading">
     <!-- Loading Screen -->
-    <div
-      id="loading-screen"
-      aria-hidden="true"
-    >
-      <div
-        id="loader-train"
-        class="loader-train"
-      >
+    <div id="loading-screen" aria-hidden="true">
+      <div id="loader-train" class="loader-train">
         <!-- Wagon 2 (yellow) -->
         <svg
           class="loader-wagon"
@@ -103,14 +82,7 @@ const pageImage = new URL(
           xmlns="http://www.w3.org/2000/svg"
         >
           <!-- Left connector -->
-          <rect
-            x="0"
-            y="18"
-            width="4"
-            height="8"
-            rx="1"
-            fill="#9ca3af"
-          ></rect>
+          <rect x="0" y="18" width="4" height="8" rx="1" fill="#9ca3af"></rect>
           <!-- Body -->
           <rect
             x="6"
@@ -130,61 +102,16 @@ const pageImage = new URL(
             fill="#fde68a"
           ></rect>
           <!-- Dots -->
-          <circle
-            cx="18"
-            cy="20"
-            r="3"
-            fill="#fde68a"
-            opacity="0.6"
-          ></circle>
-          <circle
-            cx="32"
-            cy="20"
-            r="3"
-            fill="#fde68a"
-            opacity="0.6"
-          ></circle>
-          <circle
-            cx="46"
-            cy="20"
-            r="3"
-            fill="#fde68a"
-            opacity="0.6"
-          ></circle>
+          <circle cx="18" cy="20" r="3" fill="#fde68a" opacity="0.6"></circle>
+          <circle cx="32" cy="20" r="3" fill="#fde68a" opacity="0.6"></circle>
+          <circle cx="46" cy="20" r="3" fill="#fde68a" opacity="0.6"></circle>
           <!-- Wheels (bottom) -->
-          <circle
-            cx="18"
-            cy="40"
-            r="6"
-            fill="#4b5563"
-          ></circle>
-          <circle
-            cx="18"
-            cy="40"
-            r="3"
-            fill="#9ca3af"
-          ></circle>
-          <circle
-            cx="46"
-            cy="40"
-            r="6"
-            fill="#4b5563"
-          ></circle>
-          <circle
-            cx="46"
-            cy="40"
-            r="3"
-            fill="#9ca3af"
-          ></circle>
+          <circle cx="18" cy="40" r="6" fill="#4b5563"></circle>
+          <circle cx="18" cy="40" r="3" fill="#9ca3af"></circle>
+          <circle cx="46" cy="40" r="6" fill="#4b5563"></circle>
+          <circle cx="46" cy="40" r="3" fill="#9ca3af"></circle>
           <!-- Right connector -->
-          <rect
-            x="58"
-            y="18"
-            width="6"
-            height="8"
-            rx="1"
-            fill="#9ca3af"
-          ></rect>
+          <rect x="58" y="18" width="6" height="8" rx="1" fill="#9ca3af"></rect>
         </svg>
         <!-- Wagon 1 (red) -->
         <svg
@@ -192,14 +119,7 @@ const pageImage = new URL(
           viewBox="0 0 64 44"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <rect
-            x="0"
-            y="18"
-            width="4"
-            height="8"
-            rx="1"
-            fill="#9ca3af"
-          ></rect>
+          <rect x="0" y="18" width="4" height="8" rx="1" fill="#9ca3af"></rect>
           <rect
             x="6"
             y="12"
@@ -216,59 +136,14 @@ const pageImage = new URL(
             rx="2"
             fill="#ff8a80"
           ></rect>
-          <circle
-            cx="18"
-            cy="20"
-            r="3"
-            fill="#ff8a80"
-            opacity="0.6"
-          ></circle>
-          <circle
-            cx="32"
-            cy="20"
-            r="3"
-            fill="#ff8a80"
-            opacity="0.6"
-          ></circle>
-          <circle
-            cx="46"
-            cy="20"
-            r="3"
-            fill="#ff8a80"
-            opacity="0.6"
-          ></circle>
-          <circle
-            cx="18"
-            cy="40"
-            r="6"
-            fill="#4b5563"
-          ></circle>
-          <circle
-            cx="18"
-            cy="40"
-            r="3"
-            fill="#9ca3af"
-          ></circle>
-          <circle
-            cx="46"
-            cy="40"
-            r="6"
-            fill="#4b5563"
-          ></circle>
-          <circle
-            cx="46"
-            cy="40"
-            r="3"
-            fill="#9ca3af"
-          ></circle>
-          <rect
-            x="58"
-            y="18"
-            width="6"
-            height="8"
-            rx="1"
-            fill="#9ca3af"
-          ></rect>
+          <circle cx="18" cy="20" r="3" fill="#ff8a80" opacity="0.6"></circle>
+          <circle cx="32" cy="20" r="3" fill="#ff8a80" opacity="0.6"></circle>
+          <circle cx="46" cy="20" r="3" fill="#ff8a80" opacity="0.6"></circle>
+          <circle cx="18" cy="40" r="6" fill="#4b5563"></circle>
+          <circle cx="18" cy="40" r="3" fill="#9ca3af"></circle>
+          <circle cx="46" cy="40" r="6" fill="#4b5563"></circle>
+          <circle cx="46" cy="40" r="3" fill="#9ca3af"></circle>
+          <rect x="58" y="18" width="6" height="8" rx="1" fill="#9ca3af"></rect>
         </svg>
         <!-- Engine (mirrored so chimney/headlight face right = direction of travel) -->
         <svg
@@ -314,71 +189,18 @@ const pageImage = new URL(
               fill="#7c8494"
             ></rect>
             <!-- Studs -->
-            <circle
-              cx="20"
-              cy="22"
-              r="3"
-              fill="#9ca3af"
-              opacity="0.7"
-            ></circle>
-            <circle
-              cx="30"
-              cy="22"
-              r="3"
-              fill="#9ca3af"
-              opacity="0.7"
-            ></circle>
-            <circle
-              cx="40"
-              cy="22"
-              r="3"
-              fill="#9ca3af"
-              opacity="0.7"
-            ></circle>
+            <circle cx="20" cy="22" r="3" fill="#9ca3af" opacity="0.7"></circle>
+            <circle cx="30" cy="22" r="3" fill="#9ca3af" opacity="0.7"></circle>
+            <circle cx="40" cy="22" r="3" fill="#9ca3af" opacity="0.7"></circle>
             <!-- Headlight (now faces right after mirror) -->
-            <circle
-              cx="6"
-              cy="24"
-              r="3"
-              fill="#fbbf24"
-            ></circle>
+            <circle cx="6" cy="24" r="3" fill="#fbbf24"></circle>
             <!-- Wheels (bottom) -->
-            <circle
-              cx="18"
-              cy="40"
-              r="6"
-              fill="#4b5563"
-            ></circle>
-            <circle
-              cx="18"
-              cy="40"
-              r="3"
-              fill="#9ca3af"
-            ></circle>
-            <circle
-              cx="38"
-              cy="40"
-              r="6"
-              fill="#4b5563"
-            ></circle>
-            <circle
-              cx="38"
-              cy="40"
-              r="3"
-              fill="#9ca3af"
-            ></circle>
-            <circle
-              cx="62"
-              cy="40"
-              r="6"
-              fill="#4b5563"
-            ></circle>
-            <circle
-              cx="62"
-              cy="40"
-              r="3"
-              fill="#9ca3af"
-            ></circle>
+            <circle cx="18" cy="40" r="6" fill="#4b5563"></circle>
+            <circle cx="18" cy="40" r="3" fill="#9ca3af"></circle>
+            <circle cx="38" cy="40" r="6" fill="#4b5563"></circle>
+            <circle cx="38" cy="40" r="3" fill="#9ca3af"></circle>
+            <circle cx="62" cy="40" r="6" fill="#4b5563"></circle>
+            <circle cx="62" cy="40" r="3" fill="#9ca3af"></circle>
             <!-- Bumper (front, now on right after mirror) -->
             <rect
               x="0"
@@ -401,20 +223,14 @@ const pageImage = new URL(
         </svg>
       </div>
       <!-- Steam puffs from chimney -->
-      <div
-        id="loader-steam"
-        class="loader-steam"
-      >
+      <div id="loader-steam" class="loader-steam">
         <div class="steam-puff steam-puff-1"></div>
         <div class="steam-puff steam-puff-2"></div>
         <div class="steam-puff steam-puff-3"></div>
       </div>
     </div>
     <!-- Colorful backdrop layers revealed when blue screen slides up -->
-    <div
-      id="loader-backdrops"
-      aria-hidden="true"
-    >
+    <div id="loader-backdrops" aria-hidden="true">
       <div
         class="loader-backdrop"
         style="background:#ab47bc; z-index:9004"
@@ -591,7 +407,8 @@ const pageImage = new URL(
         try {
           isBackNav =
             window.performance &&
-            window.performance.getEntriesByType("navigation")[0].type === "back_forward";
+            window.performance.getEntriesByType("navigation")[0].type ===
+              "back_forward";
         } catch (e) {}
 
         if (isBackNav) {
@@ -647,7 +464,9 @@ const pageImage = new URL(
           var dt = Math.min((timestamp - lastTimestamp) / 16.667, 3);
           lastTimestamp = timestamp;
 
-          var effectiveTarget = loadingFinished ? 1.0 : Math.min(targetProgress, optimisticTarget);
+          var effectiveTarget = loadingFinished
+            ? 1.0
+            : Math.min(targetProgress, optimisticTarget);
           var distance = effectiveTarget - displayProgress;
 
           if (distance > 0.001) {
@@ -667,15 +486,24 @@ const pageImage = new URL(
               var brakingZone2 = 0.05;
               if (distance < brakingZone2) {
                 var bf2 = distance / brakingZone2;
-                velocity = Math.min(velocity, maxVelocity * Math.max(bf2 * bf2, 0.1));
+                velocity = Math.min(
+                  velocity,
+                  maxVelocity * Math.max(bf2 * bf2, 0.1)
+                );
               }
             }
 
-            displayProgress = Math.min(displayProgress + velocity * dt, effectiveTarget);
+            displayProgress = Math.min(
+              displayProgress + velocity * dt,
+              effectiveTarget
+            );
           } else {
             if (!loadingFinished) {
               velocity = Math.max(velocity - deceleration * dt, 0.001);
-              displayProgress = Math.min(displayProgress + velocity * dt, optimisticTarget);
+              displayProgress = Math.min(
+                displayProgress + velocity * dt,
+                optimisticTarget
+              );
             } else {
               velocity = Math.max(velocity - deceleration * dt, 0);
               displayProgress = Math.min(displayProgress + velocity * dt, 1);
@@ -711,7 +539,10 @@ const pageImage = new URL(
           var dt = Math.min((timestamp - lastTimestamp) / 16.667, 3);
           lastTimestamp = timestamp;
 
-          exitVelocity = Math.min(exitVelocity + exitAcceleration * dt, exitMaxVelocity);
+          exitVelocity = Math.min(
+            exitVelocity + exitAcceleration * dt,
+            exitMaxVelocity
+          );
           exitProgress = Math.min(exitProgress + exitVelocity * dt, 1);
 
           var vw = window.innerWidth;

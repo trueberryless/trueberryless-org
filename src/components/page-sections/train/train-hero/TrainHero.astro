@@ -1,8 +1,8 @@
 ---
 import CustomSection from "@builders/custom-section/CustomSection.astro";
 import Heading from "@core-elements/heading/Heading.astro";
-import Text from "@core-elements/text/Text.astro";
 import SimpleText from "@core-elements/simple-text/SimpleText.astro";
+import Text from "@core-elements/text/Text.astro";
 import ButtonGroup from "@wrappers/button-group/ButtonGroup.astro";
 
 const {
@@ -28,10 +28,7 @@ const {
   backgroundColor={backgroundColor}
   {...htmlAttributes}
 >
-  <div
-    class="train-hero-inner"
-    id="hero"
-  >
+  <div class="train-hero-inner" id="hero">
     <div class="train-hero-badge">
       <svg
         width="16"
@@ -46,21 +43,13 @@ const {
     </div>
 
     <div class="train-hero-heading-wrap">
-      <Heading
-        level="h1"
-        size="3xl"
-        alignX="center"
-      >
+      <Heading level="h1" size="3xl" alignX="center">
         {heading}
       </Heading>
       {headingGradient && <p class="train-hero-gradient">{headingGradient}</p>}
     </div>
 
-    <Text
-      alignX="center"
-      class="train-hero-subtext"
-      text={subtext}
-    />
+    <Text alignX="center" class="train-hero-subtext" text={subtext} />
 
     <ButtonGroup
       class="train-hero-buttons"
@@ -85,16 +74,9 @@ const {
     </div>
 
     <!-- Floating code decorations -->
-    <div
-      class="train-hero-decorations"
-      aria-hidden="true"
-    >
+    <div class="train-hero-decorations" aria-hidden="true">
       <div class="train-hero-float train-hero-float-1">
-        <svg
-          width="60"
-          height="60"
-          viewBox="0 0 60 60"
-        >
+        <svg width="60" height="60" viewBox="0 0 60 60">
           <rect
             x="5"
             y="5"
@@ -118,11 +100,7 @@ const {
         </svg>
       </div>
       <div class="train-hero-float train-hero-float-2">
-        <svg
-          width="50"
-          height="50"
-          viewBox="0 0 50 50"
-        >
+        <svg width="50" height="50" viewBox="0 0 50 50">
           <rect
             x="3"
             y="3"
@@ -146,11 +124,7 @@ const {
         </svg>
       </div>
       <div class="train-hero-float train-hero-float-3">
-        <svg
-          width="45"
-          height="45"
-          viewBox="0 0 45 45"
-        >
+        <svg width="45" height="45" viewBox="0 0 45 45">
           <circle
             cx="22.5"
             cy="22.5"
@@ -172,11 +146,7 @@ const {
         </svg>
       </div>
       <div class="train-hero-float train-hero-float-4">
-        <svg
-          width="40"
-          height="40"
-          viewBox="0 0 40 40"
-        >
+        <svg width="40" height="40" viewBox="0 0 40 40">
           <rect
             x="4"
             y="4"
@@ -207,7 +177,12 @@ const {
   @layer page-sections {
     .train-hero {
       :global(.outer-content) {
-        background: linear-gradient(180deg, #fff 0%, var(--blue-50) 50%, #fff 100%);
+        background: linear-gradient(
+          180deg,
+          #fff 0%,
+          var(--blue-50) 50%,
+          #fff 100%
+        );
       }
     }
 
